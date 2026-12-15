@@ -503,7 +503,8 @@ async function loadManagedGallery() {
       return;
     }
 
-    galleryGrid.replaceChildren();
+    const featuredPhotos = Array.from(galleryGrid.querySelectorAll('[data-gallery-featured]'));
+    galleryGrid.replaceChildren(...featuredPhotos);
 
     data.slice(0, 20).forEach((photo, index) => {
 
